@@ -1,69 +1,77 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import Link from "next/link";
+import styled from "styled-components";
+import { theme } from "@/theme";
+
+const Secao = styled.section`
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 768px) {
+    padding-top: 48px;
+  }
+`;
+
+const Titulo = styled.h1`
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: ${theme.colors.text};
+
+  @media (min-width: 768px) {
+    font-size: 3rem;
+  }
+`;
+
+const Texto = styled.p`
+  margin: 0;
+  max-width: 600px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: ${theme.colors.textMuted};
+`;
+
+const BotaoLink = styled(Link)`
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  background: ${theme.colors.primary};
+  color: ${theme.colors.onPrimary};
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+  border-radius: 8px;
+
+  &:hover {
+    background: ${theme.colors.primaryHover};
+  }
+
+  &:active {
+    background: ${theme.colors.primaryPressed};
+  }
+
+  &:focus-visible {
+    outline: 3px solid ${theme.colors.focus};
+    outline-offset: 2px;
+  }
+`;
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Secao aria-labelledby="titulo-home">
+      <Titulo id="titulo-home">Saúde com acolhimento e segurança</Titulo>
+      <Texto>
+        A Lacrei Saúde conecta a comunidade LGBTQIAPN+ a profissionais de saúde
+        que respeitam sua identidade, com privacidade e cuidado.
+      </Texto>
+      <BotaoLink href="/profissionais">Buscar profissionais</BotaoLink>
+    </Secao>
   );
 }
