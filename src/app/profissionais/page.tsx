@@ -92,6 +92,7 @@ const Lista = styled.ul`
   margin: 0;
   padding: 0;
   display: grid;
+  align-items: start;
   grid-template-columns: 1fr;
   gap: 16px;
 
